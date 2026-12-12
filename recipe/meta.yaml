@@ -1,6 +1,6 @@
 {% set name = "fenicsx-ldrb" %}
 {% set python_min = "3.12" %}
-{% set version = "0.5.0" %}
+{% set version = "0.6.0" %}
 
 package:
   name: "{{ name|lower }}"
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/fenicsx_ldrb-{{ version }}.tar.gz
-  sha256: ae8318b150aa769842e0f940911297b2eb76ce7ac7db5fe9b5548ffe2dcf90c5
+  sha256: 0e4fb88f7e3ddab365da433734620270cfa4439c090673add185ca73cfa2f7e3
 
 build:
   number: 0
