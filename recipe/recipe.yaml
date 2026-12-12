@@ -1,0 +1,70 @@
+schema_version: 1
+
+context:
+  python_min: "3.12"
+  version: "0.6.0"
+package:
+  name: fenicsx-ldrb
+  version: ${{ version }}
+
+source:
+  url: https://github.com/finsberg/fenicsx-ldrb/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 4e2b8b0da6dc004e18297c84b7faa7369418de0723a0b4ddc9b32221e0e5257d
+build:
+  number: 0
+  noarch: python
+  python:
+    entry_points:
+      - "ldrb=ldrb.cli:main"
+  script: ${{ PYTHON }} -m pip install -v --no-deps .
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - numpy
+    - packaging
+    - scipy
+    - io4dolfinx
+    - numba
+    - fenics-dolfinx
+
+tests:
+  - python:
+      imports:
+        - ldrb
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - files:
+      source:
+        - tests/
+        - pyproject.toml
+    requirements:
+      run:
+        - pytest
+        - pytest-cov
+        - pip
+        - scifem
+        - cardiac-geometriesx
+        - ukb-atlas
+    script:
+      content:
+        - ldrb --help
+        - pytest --log-cli-level=debug -vvs --maxfail 4 tests
+
+about:
+  homepage: https://github.com/finsberg/fenicsx-ldrb
+  summary: Laplace-Dirichlet Rule-based algorithm for assigning myocardial fiber orientations
+  license: MIT
+  license_file: LICENSE
+  documentation: https://finsberg.github.io/fenicsx-ldrb/
+
+
+extra:
+  recipe-maintainers:
+    - finsberg
