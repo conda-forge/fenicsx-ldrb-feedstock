@@ -28,7 +28,7 @@ requirements:
     - numpy
     - packaging
     - scipy
-    - io4dolfinx
+    - io4dolfinx >=2.4.0
     - numba
     - fenics-dolfinx
 
