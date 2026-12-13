@@ -9,8 +9,6 @@ Package license: MIT
 
 Summary: Laplace-Dirichlet Rule-based algorithm for assigning myocardial fiber orientations
 
-Development: https://github.com/finsberg/fenicsx-ldrb
-
 Documentation: https://finsberg.github.io/fenicsx-ldrb/
 
 Current build status
