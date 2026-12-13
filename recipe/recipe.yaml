@@ -46,6 +46,7 @@ tests:
         - pyproject.toml
     requirements:
       run:
+        - petsc * real_*
         - pytest
         - pytest-cov
         - pip
