@@ -51,7 +51,7 @@ tests:
         - pytest-cov
         - pip
         - scifem
-        - cardiac-geometriesx
+        - cardiac-geometriesx >=0.28.0
         - ukb-atlas
     script:
       content:
