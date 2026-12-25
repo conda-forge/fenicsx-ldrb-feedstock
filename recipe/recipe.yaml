@@ -2,14 +2,14 @@ schema_version: 1
 
 context:
   python_min: "3.12"
-  version: "0.6.0"
+  version: "0.7.0"
 package:
   name: fenicsx-ldrb
   version: ${{ version }}
 
 source:
   url: https://github.com/finsberg/fenicsx-ldrb/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 4e2b8b0da6dc004e18297c84b7faa7369418de0723a0b4ddc9b32221e0e5257d
+  sha256: 6d647a5d2a410bf4399e10f997cc29341f2c86c3f8c0fb4a224f33fcd93243f0
 build:
   number: 0
   noarch: python
