@@ -2,14 +2,14 @@ schema_version: 1
 
 context:
   python_min: "3.12"
-  version: "0.7.0"
+  version: "0.7.2"
 package:
   name: fenicsx-ldrb
   version: ${{ version }}
 
 source:
   url: https://github.com/finsberg/fenicsx-ldrb/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 6d647a5d2a410bf4399e10f997cc29341f2c86c3f8c0fb4a224f33fcd93243f0
+  sha256: 4f80c64a9c05609f3d3b92bc5ddbb5b220898c6aef8d9be0503eb580ca771cc6
 build:
   number: 0
   noarch: python
@@ -56,7 +56,7 @@ tests:
     script:
       content:
         - ldrb --help
-        - pytest --log-cli-level=debug -vvs --maxfail 4 tests
+        - pytest -m "not agent_skill" --log-cli-level=debug -vvs --maxfail 4 tests
 
 about:
   homepage: https://github.com/finsberg/fenicsx-ldrb
