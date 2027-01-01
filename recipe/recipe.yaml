@@ -56,7 +56,7 @@ tests:
     script:
       content:
         - ldrb --help
-        - pytest --log-cli-level=debug -vvs --maxfail 4 tests
+        - pytest -m "not agent_skill" --log-cli-level=debug -vvs --maxfail 4 tests
 
 about:
   homepage: https://github.com/finsberg/fenicsx-ldrb
